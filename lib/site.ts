@@ -6,8 +6,10 @@ export const site = {
   founder: "Doreen Ndovi",
   registered: "Registered in Malawi, July 2024",
   contact: {
-    email: "[email address to be confirmed]",
-    whatsapp: "[WhatsApp number to be confirmed]",
+    email: "qwelasystems@gmail.com",
+    emailHref: "mailto:qwelasystems@gmail.com",
+    whatsapp: "+265 991 720 287",
+    whatsappHref: "https://wa.me/265991720287",
     location: "Malawi",
   },
 } as const

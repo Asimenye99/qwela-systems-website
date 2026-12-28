@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next"
-import { Newsreader, Public_Sans } from "next/font/google"
+import { Poppins, Public_Sans } from "next/font/google"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { site } from "@/lib/site"
 import "./globals.css"
 
-const newsreader = Newsreader({
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-newsreader",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-poppins",
   display: "swap",
 })
 
@@ -50,7 +52,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0f2240",
+  themeColor: "#0b1450",
   width: "device-width",
   initialScale: 1,
 }
@@ -63,7 +65,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${publicSans.variable} bg-background`}
+      className={`${poppins.variable} ${publicSans.variable} bg-background`}
     >
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <a

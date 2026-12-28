@@ -11,9 +11,14 @@ export const metadata: Metadata = {
 }
 
 const channels = [
-  { icon: Mail, label: "Email", value: site.contact.email },
-  { icon: MessageCircle, label: "WhatsApp", value: site.contact.whatsapp },
-  { icon: MapPin, label: "Based in", value: site.contact.location },
+  { icon: Mail, label: "Email", value: site.contact.email, href: site.contact.emailHref },
+  {
+    icon: MessageCircle,
+    label: "WhatsApp",
+    value: site.contact.whatsapp,
+    href: site.contact.whatsappHref,
+  },
+  { icon: MapPin, label: "Based in", value: site.contact.location, href: undefined },
 ]
 
 export default function ContactPage() {
@@ -42,14 +47,26 @@ export default function ContactPage() {
           </div>
 
           <ul className="flex flex-col border-t border-border">
-            {channels.map(({ icon: Icon, label, value }) => (
+            {channels.map(({ icon: Icon, label, value, href }) => (
               <li key={label} className="flex items-start gap-4 border-b border-border py-5">
                 <Icon className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
                 <div className="flex flex-col gap-1">
                   <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
                     {label}
                   </p>
-                  <p className="text-foreground">{value}</p>
+                  {href ? (
+                    <a
+                      href={href}
+                      {...(href.startsWith("http")
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                      className="font-medium text-foreground underline-offset-4 transition-colors hover:text-accent hover:underline"
+                    >
+                      {value}
+                    </a>
+                  ) : (
+                    <p className="text-foreground">{value}</p>
+                  )}
                 </div>
               </li>
             ))}

@@ -35,7 +35,7 @@ function HomeHero() {
             style={{ animationDelay: "100ms" }}
           >
             Ideas that connect.{" "}
-            <span className="italic text-accent">Solutions that create impact.</span>
+            <span className="text-brand-gradient">Solutions that create impact.</span>
           </h1>
           <p
             className="animate-rise max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground"

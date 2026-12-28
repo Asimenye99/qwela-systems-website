@@ -50,14 +50,14 @@ export function PageIntro({
           </div>
         )}
       </Container>
-      <div aria-hidden className="h-px w-full animate-draw bg-accent" />
+      <div aria-hidden className="bg-brand-gradient h-1 w-full animate-draw" />
     </section>
   )
 }
 
 export function CtaBand() {
   return (
-    <section className="bg-primary text-primary-foreground" aria-labelledby="cta-heading">
+    <section className="bg-brand-gradient text-primary-foreground" aria-labelledby="cta-heading">
       <Container className="flex flex-col gap-10 py-20 md:py-28 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex max-w-2xl flex-col gap-5">
           <Eyebrow inverted>Start a conversation</Eyebrow>
@@ -67,7 +67,7 @@ export function CtaBand() {
           >
             Have an idea, a programme or a message that needs to connect?
           </h2>
-          <p className="text-pretty text-lg leading-relaxed text-primary-foreground/75">
+          <p className="text-pretty text-lg leading-relaxed text-primary-foreground">
             Tell us what you are working towards. We will listen first, then
             propose a practical way forward.
           </p>

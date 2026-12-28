@@ -69,11 +69,27 @@ export function SiteFooter() {
           <dl className="flex flex-col gap-3 text-sm">
             <div>
               <dt className="text-primary-foreground/60">Email</dt>
-              <dd className="text-primary-foreground/85">{site.contact.email}</dd>
+              <dd>
+                <a
+                  href={site.contact.emailHref}
+                  className="text-primary-foreground/85 transition-colors hover:text-primary-foreground"
+                >
+                  {site.contact.email}
+                </a>
+              </dd>
             </div>
             <div>
               <dt className="text-primary-foreground/60">WhatsApp</dt>
-              <dd className="text-primary-foreground/85">{site.contact.whatsapp}</dd>
+              <dd>
+                <a
+                  href={site.contact.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary-foreground/85 transition-colors hover:text-primary-foreground"
+                >
+                  {site.contact.whatsapp}
+                </a>
+              </dd>
             </div>
             <div>
               <dt className="text-primary-foreground/60">Based in</dt>

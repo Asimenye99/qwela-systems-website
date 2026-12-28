@@ -1,20 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f2e9;
-  --foreground: #0f2240;
-  --card: #fbf8f2;
-  --card-foreground: #0f2240;
-  --primary: #0f2240;
-  --primary-foreground: #f6f2e9;
-  --accent: #4b8580;
-  --accent-foreground: #f6f2e9;
-  --muted: #ece6d9;
-  --muted-foreground: #4f5868;
-  --border: #d9d1c1;
-  --ring: #4b8580;
-  --destructive: #9b2c2c;
-  --radius: 0.25rem;
+  --background: #ffffff;
+  --foreground: #0b1450;
+  --card: #f5f1ff;
+  --card-foreground: #0b1450;
+  --primary: #0b1450;
+  --primary-foreground: #ffffff;
+  --accent: #7b3cf0;
+  --accent-foreground: #ffffff;
+  --magenta: #c13cf7;
+  --blue: #3756e8;
+  --muted: #f5f1ff;
+  --muted-foreground: #4a4f72;
+  --border: #e3dcf7;
+  --ring: #7b3cf0;
+  --destructive: #c0264b;
+  --radius: 0.75rem;
 }
 
 @theme inline {
@@ -31,16 +33,24 @@
   --color-border: var(--border);
   --color-ring: var(--ring);
   --color-destructive: var(--destructive);
+  --color-magenta: var(--magenta);
+  --color-blue: var(--blue);
   --radius-sm: calc(var(--radius) - 0.125rem);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 0.25rem);
   --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-serif: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   * {
     border-color: var(--border);
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
   html {
     scroll-behavior: smooth;
@@ -53,6 +63,17 @@
     background: var(--accent);
     color: var(--accent-foreground);
   }
+}
+
+.bg-brand-gradient {
+  background-image: linear-gradient(120deg, var(--magenta), var(--accent) 50%, var(--blue));
+}
+
+.text-brand-gradient {
+  background-image: linear-gradient(100deg, var(--magenta), var(--accent) 45%, var(--blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @keyframes rise {

@@ -25,7 +25,7 @@ export function Eyebrow({
         inverted ? "text-primary-foreground/70" : "text-accent"
       }`}
     >
-      <span aria-hidden className="h-px w-8 bg-accent" />
+      <span aria-hidden className="bg-brand-gradient h-0.5 w-8 rounded-full" />
       {children}
     </p>
   )
@@ -79,12 +79,12 @@ export function ButtonLink({
 }) {
   const styles =
     variant === "primary"
-      ? "bg-primary text-primary-foreground hover:bg-accent"
-      : "bg-primary-foreground text-primary hover:bg-accent hover:text-accent-foreground"
+      ? "bg-brand-gradient text-accent-foreground shadow-lg shadow-accent/30 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent/40"
+      : "bg-primary-foreground text-primary hover:-translate-y-0.5 hover:text-accent"
   return (
     <Link
       href={href}
-      className={`inline-flex items-center gap-2 rounded-md px-6 py-3.5 text-sm font-medium tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring ${styles}`}
+      className={`inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold tracking-wide transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring ${styles}`}
     >
       {children}
       <ArrowRight className="size-4" aria-hidden />
